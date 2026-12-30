@@ -17,7 +17,7 @@ const scryptAsync = promisify(scrypt);
 const { format, createLogger, transports } = winston;
 const { timestamp: timestamp, combine: combine, errors: errors, json: json } = format;
 
-export const getLogger = () => {
+export const getLogger = (): winston.Logger => {
     if (process.env.NODE_ENV === 'development') {
         return createLogger({
             format: combine(timestamp(), errors({ stack: true }), json()),
